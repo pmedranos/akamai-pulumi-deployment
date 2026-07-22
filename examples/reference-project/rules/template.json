@@ -34,8 +34,8 @@
       {
         "name": "customBehavior",
         "options": {
-          "behaviorId": "${CUSTOM_DOWNLOAD_RECEIPT_ID}",
-          "name": "download-receipt"
+          "behaviorId": "${CUSTOM_METADATA_ID}",
+          "name": "custom-logic"
         }
       }
     ],

@@ -52,7 +52,7 @@ def token_values(environment: dict[str, Any]) -> dict[str, Any]:
     return {
         "${ORIGIN_HOSTNAME}": environment["property"]["originHostname"],
         "${CP_CODE_ID}": int(environment["property"]["cpCodeId"]),
-        "${CUSTOM_DOWNLOAD_RECEIPT_ID}": environment["customBehaviors"]["downloadReceipt"]["behaviorId"],
+        "${CUSTOM_METADATA_ID}": environment["customBehaviors"]["customLogic"]["behaviorId"],
     }
 
 

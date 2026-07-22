@@ -13,7 +13,7 @@ Example rule fragment:
   "name": "customBehavior",
   "options": {
     "behaviorId": "cbe_12345",
-    "name": "download-receipt"
+    "name": "custom-logic"
   }
 }
 ```
@@ -24,11 +24,11 @@ Record each dependency by intent rather than by ID alone:
 
 ```yaml
 customBehaviors:
-  downloadReceipt:
-    expectedName: DLR
+  customLogic:
+    expectedName: custom-logic
     behaviorId: cbe_12345
     expectedStatus: ACTIVE
-    expectedDescription: Custom download receipt
+    expectedDescription: Account-level custom logic
 ```
 
 The ID is an environment value. The expected name, purpose, placement, and behavior are shared policy.
@@ -67,10 +67,10 @@ Example mapping:
 
 ```yaml
 test:
-  downloadReceipt: cbe_12345
+  customLogic: cbe_12345
 
 prod:
-  downloadReceipt: cbe_98765
+  customLogic: cbe_98765
 ```
 
 ## Legacy advanced behavior

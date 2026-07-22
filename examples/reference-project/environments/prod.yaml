@@ -20,7 +20,7 @@ activation:
     - production-operations@example.com
 
 customBehaviors:
-  downloadReceipt:
-    expectedName: DLR
+  customLogic:
+    expectedName: custom-logic
     expectedStatus: ACTIVE
     behaviorId: cbe_PROD

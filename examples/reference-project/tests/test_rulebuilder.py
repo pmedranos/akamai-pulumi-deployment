@@ -38,16 +38,31 @@ class RuleBuilderTests(unittest.TestCase):
         self.assertEqual(test_cp_code["options"]["value"]["id"], 111111)
         self.assertEqual(prod_cp_code["options"]["value"]["id"], 222222)
 
+        test_custom_behavior = find_behaviors(
+            test["rules"]["rules"], "customBehavior"
+        )[0]
+        prod_custom_behavior = find_behaviors(
+            prod["rules"]["rules"], "customBehavior"
+        )[0]
+        self.assertEqual(
+            test_custom_behavior["options"]["behaviorId"], "cbe_TEST"
+        )
+        self.assertEqual(
+            prod_custom_behavior["options"]["behaviorId"], "cbe_PROD"
+        )
+        self.assertEqual(test_custom_behavior["options"]["name"], "custom-logic")
+        self.assertEqual(prod_custom_behavior["options"]["name"], "custom-logic")
+
     def test_allowlist_wildcard_matches_one_mapping_segment(self) -> None:
         self.assertTrue(
             matches_pattern(
-                "/customBehaviors/downloadReceipt/behaviorId",
+                "/customBehaviors/customLogic/behaviorId",
                 "/customBehaviors/*/behaviorId",
             )
         )
         self.assertFalse(
             matches_pattern(
-                "/customBehaviors/downloadReceipt/expectedName",
+                "/customBehaviors/customLogic/expectedName",
                 "/customBehaviors/*/behaviorId",
             )
         )
