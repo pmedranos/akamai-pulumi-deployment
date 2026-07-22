@@ -2,7 +2,7 @@
 
 This example demonstrates the repository mechanics without contacting Akamai:
 
-- One rule template.
+- One Adaptive Media Delivery rule template with the required AMD behaviors.
 - Separate test and production environment files.
 - Explicit allowed differences.
 - Deterministic JSON rendering.

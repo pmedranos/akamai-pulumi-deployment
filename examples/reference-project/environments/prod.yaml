@@ -13,6 +13,7 @@ property:
   edgeHostname: www.example.com.edgesuite.net
   originHostname: origin.example.com
   cpCodeId: 222222
+  cacheTtl: 10m
   certificateProvisioningType: CPS_MANAGED
 
 activation:

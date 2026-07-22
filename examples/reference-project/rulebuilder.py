@@ -19,6 +19,17 @@ ENVIRONMENT_DIR = PROJECT_DIR / "environments"
 TEMPLATE_PATH = PROJECT_DIR / "rules" / "template.json"
 DIST_DIR = PROJECT_DIR / "dist"
 
+REQUIRED_BEHAVIORS = (
+    "origin",
+    "cpCode",
+    "caching",
+    "originCharacteristics",
+    "clientCharacteristics",
+    "segmentedMediaOptimization",
+    "contentCharacteristicsAMD",
+    "customBehavior",
+)
+
 
 def load_yaml(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
@@ -52,7 +63,10 @@ def token_values(environment: dict[str, Any]) -> dict[str, Any]:
     return {
         "${ORIGIN_HOSTNAME}": environment["property"]["originHostname"],
         "${CP_CODE_ID}": int(environment["property"]["cpCodeId"]),
-        "${CUSTOM_METADATA_ID}": environment["customBehaviors"]["customLogic"]["behaviorId"],
+        "${CACHE_TTL}": environment["property"]["cacheTtl"],
+        "${CUSTOM_METADATA_ID}": environment["customBehaviors"]["customLogic"][
+            "behaviorId"
+        ],
     }
 
 
@@ -87,7 +101,10 @@ def validate_rules(payload: dict[str, Any]) -> None:
     if "rules" not in payload or payload["rules"].get("name") != "default":
         raise ValueError("The rendered payload must contain a default root rule")
 
-    for behavior_name in ("origin", "cpCode", "customBehavior"):
+    if payload["rules"].get("options", {}).get("is_secure") is not False:
+        raise ValueError("The AMD example requires is_secure=false for Standard TLS")
+
+    for behavior_name in REQUIRED_BEHAVIORS:
         count = len(find_behaviors(payload["rules"], behavior_name))
         if count != 1:
             raise ValueError(

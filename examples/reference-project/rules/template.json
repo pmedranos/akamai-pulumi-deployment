@@ -1,9 +1,6 @@
 {
   "rules": {
     "name": "default",
-    "options": {
-      "is_secure": false
-    },
     "behaviors": [
       {
         "name": "origin",
@@ -28,7 +25,35 @@
         "options": {
           "behavior": "MAX_AGE",
           "mustRevalidate": false,
-          "ttl": "10m"
+          "ttl": "${CACHE_TTL}"
+        }
+      },
+      {
+        "name": "originCharacteristics",
+        "options": {
+          "country": "UNKNOWN",
+          "authenticationMethod": "AUTOMATIC"
+        }
+      },
+      {
+        "name": "clientCharacteristics",
+        "options": {
+          "country": "NORTH_AMERICA"
+        }
+      },
+      {
+        "name": "segmentedMediaOptimization",
+        "options": {
+          "behavior": "ON_DEMAND",
+          "enableUplinkQuic": false
+        }
+      },
+      {
+        "name": "contentCharacteristicsAMD",
+        "options": {
+          "contentType": "HD",
+          "catalogSize": "UNKNOWN",
+          "popularity": "UNKNOWN"
         }
       },
       {
@@ -39,6 +64,9 @@
         }
       }
     ],
-    "children": []
+    "children": [],
+    "options": {
+      "is_secure": false
+    }
   }
 }

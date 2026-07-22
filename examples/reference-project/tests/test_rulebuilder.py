@@ -53,6 +53,35 @@ class RuleBuilderTests(unittest.TestCase):
         self.assertEqual(test_custom_behavior["options"]["name"], "custom-logic")
         self.assertEqual(prod_custom_behavior["options"]["name"], "custom-logic")
 
+    def test_amd_template_contains_required_behavior_sequence(self) -> None:
+        rules = build_environment("test")["rules"]["rules"]
+        behavior_names = [behavior["name"] for behavior in rules["behaviors"]]
+
+        self.assertEqual(
+            behavior_names,
+            [
+                "origin",
+                "cpCode",
+                "caching",
+                "originCharacteristics",
+                "clientCharacteristics",
+                "segmentedMediaOptimization",
+                "contentCharacteristicsAMD",
+                "customBehavior",
+            ],
+        )
+        self.assertIs(rules["options"]["is_secure"], False)
+
+        caching = find_behaviors(rules, "caching")[0]
+        self.assertEqual(caching["options"]["ttl"], "10m")
+
+        segmented_media = find_behaviors(rules, "segmentedMediaOptimization")[0]
+        self.assertEqual(segmented_media["options"]["behavior"], "ON_DEMAND")
+        self.assertIs(segmented_media["options"]["enableUplinkQuic"], False)
+
+        content = find_behaviors(rules, "contentCharacteristicsAMD")[0]
+        self.assertEqual(content["options"]["contentType"], "HD")
+
     def test_allowlist_wildcard_matches_one_mapping_segment(self) -> None:
         self.assertTrue(
             matches_pattern(

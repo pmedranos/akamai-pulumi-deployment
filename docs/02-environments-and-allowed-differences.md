@@ -71,7 +71,7 @@ allowedConfigPaths:
 allowedRulePaths:
   - /rules/behaviors/0/options/hostname
   - /rules/behaviors/1/options/value/id
-  - /rules/behaviors/3/options/behaviorId
+  - /rules/behaviors/7/options/behaviorId
 ```
 
 Wildcard segments match one mapping key. Keep the rule-path list narrow. If rule ordering changes, review and update the expected paths rather than widening the wildcard.

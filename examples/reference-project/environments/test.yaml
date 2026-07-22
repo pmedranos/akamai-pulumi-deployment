@@ -13,6 +13,7 @@ property:
   edgeHostname: staging.example.com.edgesuite.net
   originHostname: staging-origin.example.com
   cpCodeId: 111111
+  cacheTtl: 10m
   certificateProvisioningType: CPS_MANAGED
 
 activation:

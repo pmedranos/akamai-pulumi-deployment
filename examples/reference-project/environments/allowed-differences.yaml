@@ -15,4 +15,4 @@ allowedConfigPaths:
 allowedRulePaths:
   - /rules/behaviors/0/options/hostname
   - /rules/behaviors/1/options/value/id
-  - /rules/behaviors/3/options/behaviorId
+  - /rules/behaviors/7/options/behaviorId
