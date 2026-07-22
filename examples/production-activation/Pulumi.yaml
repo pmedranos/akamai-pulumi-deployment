@@ -1,0 +1,7 @@
+name: akamai-production-activation
+description: Activate an explicitly approved Akamai property version
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: .venv

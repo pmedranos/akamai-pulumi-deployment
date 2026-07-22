@@ -1,0 +1,39 @@
+name: Validate reference model
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install offline-example dependency
+        run: pip install PyYAML==6.0.2
+
+      - name: Render both environments
+        run: |
+          python examples/reference-project/rulebuilder.py --environment test
+          python examples/reference-project/rulebuilder.py --environment prod
+
+      - name: Validate allowed differences
+        run: python examples/reference-project/compare_environments.py
+
+      - name: Run unit tests
+        run: python -m unittest discover examples/reference-project/tests
+
+      - name: Compile Pulumi Python examples
+        run: |
+          python -m py_compile examples/reference-project/__main__.py
+          python -m py_compile examples/production-activation/__main__.py

@@ -1,0 +1,26 @@
+environment: test
+ruleFormat: v2026-02-16
+
+akamai:
+  contractId: ctr_EXAMPLE
+  groupId: grp_EXAMPLE
+  productId: prd_Adaptive_Media_Delivery
+
+property:
+  name: staging-pulumi
+  id: prp_TEST
+  hostname: staging.example.com
+  edgeHostname: staging.example.com.edgesuite.net
+  originHostname: staging-origin.example.com
+  cpCodeId: 111111
+  certificateProvisioningType: CPS_MANAGED
+
+activation:
+  contacts:
+    - test-operations@example.com
+
+customBehaviors:
+  downloadReceipt:
+    expectedName: DLR
+    expectedStatus: ACTIVE
+    behaviorId: cbe_TEST

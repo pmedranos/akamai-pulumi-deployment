@@ -1,0 +1,18 @@
+# Paths use JSON-pointer notation. A wildcard matches one mapping or list segment.
+allowedConfigPaths:
+  - /environment
+  - /property/name
+  - /property/id
+  - /property/hostname
+  - /property/edgeHostname
+  - /property/originHostname
+  - /property/cpCodeId
+  - /property/certificateProvisioningType
+  - /activation/contacts
+  - /customBehaviors/*/behaviorId
+
+# These paths are intentionally narrow and correspond to the example template.
+allowedRulePaths:
+  - /rules/behaviors/0/options/hostname
+  - /rules/behaviors/1/options/value/id
+  - /rules/behaviors/3/options/behaviorId

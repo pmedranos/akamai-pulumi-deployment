@@ -1,0 +1,26 @@
+environment: prod
+ruleFormat: v2026-02-16
+
+akamai:
+  contractId: ctr_EXAMPLE
+  groupId: grp_EXAMPLE
+  productId: prd_Adaptive_Media_Delivery
+
+property:
+  name: prod-pulumi
+  id: prp_PROD
+  hostname: www.example.com
+  edgeHostname: www.example.com.edgesuite.net
+  originHostname: origin.example.com
+  cpCodeId: 222222
+  certificateProvisioningType: CPS_MANAGED
+
+activation:
+  contacts:
+    - production-operations@example.com
+
+customBehaviors:
+  downloadReceipt:
+    expectedName: DLR
+    expectedStatus: ACTIVE
+    behaviorId: cbe_PROD

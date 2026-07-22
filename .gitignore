@@ -1,0 +1,20 @@
+# Local credentials and developer environments
+.edgerc
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Generated rule artifacts and test output
+dist/
+.pytest_cache/
+.coverage
+
+# Local presentation and document outputs
+outputs/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/

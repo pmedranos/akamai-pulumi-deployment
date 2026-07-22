@@ -1,0 +1,44 @@
+{
+  "rules": {
+    "name": "default",
+    "options": {
+      "is_secure": false
+    },
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "originType": "CUSTOMER",
+          "hostname": "${ORIGIN_HOSTNAME}",
+          "forwardHostHeader": "ORIGIN_HOSTNAME",
+          "cacheKeyHostname": "ORIGIN_HOSTNAME",
+          "compress": true
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "value": {
+            "id": "${CP_CODE_ID}"
+          }
+        }
+      },
+      {
+        "name": "caching",
+        "options": {
+          "behavior": "MAX_AGE",
+          "mustRevalidate": false,
+          "ttl": "10m"
+        }
+      },
+      {
+        "name": "customBehavior",
+        "options": {
+          "behaviorId": "${CUSTOM_DOWNLOAD_RECEIPT_ID}",
+          "name": "download-receipt"
+        }
+      }
+    ],
+    "children": []
+  }
+}

@@ -1,0 +1,7 @@
+name: akamai-property-reference
+description: Reference project for controlled Akamai property promotion
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: .venv
